@@ -284,6 +284,11 @@ footer{background:var(--field);color:#fff}footer p{margin-top:12px;color:#d5dfff
 <li><b>B.S. in Business Analytics and Information Technology</b><span>Rutgers University</span></li></ol></div>
 </div></div></section>
 <style>
+.vf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:18px}.vf input{display:block;width:100%;height:46px;margin-top:6px;padding:0 12px;font:400 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--blue);border-radius:0}.vf button{height:46px;padding:0 16px;font-weight:500;background:none;border:1px solid var(--blue)}
+.vl{list-style:none;padding:0;border:1px solid var(--rule);border-top:0;max-height:264px;overflow-y:auto}.vl:empty{display:none}.vl button,.vm button{display:block;width:100%;text-align:left;min-height:44px;padding:9px 12px;background:none;border:0;border-top:1px solid var(--rule);line-height:1.45}.vl button{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vl button:hover,.vm button:hover{background:var(--zone)}.vl p{padding:12px;font-size:15px}
+.vs{margin-top:20px;padding:18px 20px;background:light-dark(#1240e0,#0f2fa8);color:#fff}.vs p{font:500 19px/1.45 var(--h);max-width:none}.vs b,.vm b{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.vm{list-style:none;padding:0}.vm button{padding:14px 4px;display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:4px 18px}.vm span{grid-column:1}.vm em{font-style:normal;font-weight:600;grid-column:2;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.vf{grid-template-columns:minmax(0,1fr)}}
 .cmp{list-style:none;padding:0;margin-top:18px}.cmp li{padding:14px 0;border-top:1px solid var(--rule)}.cmp b{display:block;font-weight:600}.cmp span{color:var(--soft);font-size:15px}.cmp q{display:block;margin:4px 0}
 .qv{margin-top:16px;padding:14px 16px;background:var(--bg);border:1px solid var(--rule);font-weight:500}
 </style>
@@ -317,13 +322,19 @@ footer{background:var(--field);color:#fff}footer p{margin-top:12px;color:#d5dfff
 <div><dt>Limits</dt><dd>Model selection relied on reading sample results. A labeled relevance set and a ranking metric would make the comparison stronger.</dd></div></dl></div>
 </div>
 <div class="ps">
-<div class="p"><h3>Retrieval pipeline</h3><ol class="flow">
+<div class="p w" id="verse-search"><h3>Try it: find similar verses</h3><p class="note">Choose a verse to see the five closest passages in the other text. Uses the project’s original OpenAI embeddings, with every match computed in advance.</p>
+<div class="seg" id="vd" role="group" aria-label="Search direction"><button type="button" data-d="n" aria-pressed="true">New Testament to Quran</button><button type="button" data-d="q" aria-pressed="false">Quran to New Testament</button></div>
+<div class="vf"><label for="vq">Find a verse by keyword or reference<input type="search" id="vq" autocomplete="off" placeholder="Try mercy, or John 14:27"></label><button type="button" id="vr">Show an example</button></div>
+<ul class="vl" id="vl" aria-label="Matching verses"></ul>
+<div id="vo" aria-live="polite"><p class="note">Loading verses.</p></div>
+<p class="note" style="margin-top:16px;max-width:none">Shown in the King James Version and the Pickthall translation. The model read a different modern Quran translation, matched here by verse number. Similarity reflects wording and theme as the model sees them. It is not a theological judgment, and scores fall in a narrow range, so rank is more informative than the number.</p></div>
+<div class="p a"><h3>Retrieval pipeline</h3><ol class="flow">
 <li><b>Parse</b><span>Split both texts into verse-level records</span></li>
 <li><b>Embed</b><span>Convert each verse to a vector and store it</span></li>
 <li><b>Query</b><span>Embed the selected verse with the same model</span></li>
 <li><b>Rank</b><span>Score every verse by cosine similarity</span></li>
 <li><b>Return</b><span>Show the top five matches in the web application</span></li></ol></div>
-<div class="p z"><h3>One query, three methods</h3><p class="note">Top match from each method, taken from the project notebook.</p>
+<div class="p z b"><h3>One query, three methods</h3><p class="note">Top match from each method, taken from the project notebook.</p>
 <p class="qv">“For I know the plans I have for you … plans to give you hope and a future.”</p>
 <ul class="cmp"><li><b>TF-IDF</b><q>They planned their plans, but their plans are known to God …</q><span>Matches the word “plans” and misses the meaning</span></li>
 <li><b>Sentence-transformer (BERT)</b><q>And guard yourselves against a Day when you will be returned to God …</q><span>Related theme, different message</span></li>
@@ -586,6 +597,26 @@ function bh(){
   svg.onpointermove=e=>{const g=e.target.closest('g[data-i]');if(g){const i=+g.dataset.i;$('bhr').textContent=`${i+1} ${i?'birds':'bird'}: ${BH[i]} ${BH[i]===1?'image':'images'}`}};svg.onpointerleave=out;
 }
 {const m=Math.max(...BG.flat());$('bm').setAttribute('viewBox','0 0 240 160');$('bm').innerHTML='<rect width="240" height="160" fill="var(--bg)"/>'+BG.map((r,y)=>r.map((v,x)=>v?`<rect x="${x*10+.4}" y="${y*10+.4}" width="9.2" height="9.2" fill="var(--blue)" opacity="${(.08+.92*Math.sqrt(v/m)).toFixed(2)}"><title>${v} birds</title></rect>`:'').join('')).join('')+'<rect width="240" height="160" fill="none" stroke="var(--rule)" stroke-width=".8"/>'}
+
+// Verse search: matches were ranked offline from the stored embeddings, so no model or key is needed here
+{let V,dir='n',cur=-1;
+const ref=(d,i)=>d==='n'?`${V.books[V.n[i][0]]} ${V.n[i][1]}:${V.n[i][2]}`:`Quran ${V.q[i][0]}:${V.q[i][1]}`,txt=(d,i)=>d==='n'?V.n[i][3]:V.q[i][2],el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(d,i)=>{const b=el('button');b.type='button';b.onclick=()=>show(d,i);return b};
+function show(d,i){
+  dir=d;cur=i;document.querySelectorAll('#vd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));$('vl').replaceChildren();$('vq').value='';
+  const o=d==='n'?'q':'n',I=d==='n'?V.nq:V.qn,S=d==='n'?V.nqs:V.qns,s=el('div','vs'),u=el('ul','vm');
+  s.append(el('b','',ref(d,i)),el('p','',txt(d,i)));
+  for(let k=0;k<5;k++){const j=I[i*5+k],l=el('li'),b=btn(o,j),t=el('span');t.append(el('b','',ref(o,j)),txt(o,j));b.append(t,el('em','',(S[i*5+k]/1000).toFixed(3)));b.setAttribute('aria-label',`${ref(o,j)}. ${txt(o,j)}. Similarity ${(S[i*5+k]/1000).toFixed(3)}. Search from this verse.`);l.append(b);u.append(l)}
+  $('vo').replaceChildren(s,u,el('p','note','Select a match to search back from it. The number is cosine similarity.'))}
+function find(){const w=$('vq').value.trim().toLowerCase(),L=$('vl');if(!V||w.length<2)return L.replaceChildren();
+  const A=dir==='n'?V.n:V.q,h=[],t=w.split(/\s+/);for(let i=0;i<A.length&&h.length<40;i++){const x=(ref(dir,i)+' '+txt(dir,i)).toLowerCase();if(t.every(y=>x.includes(y)))h.push(i)}
+  L.replaceChildren(...(h.length?h.map(i=>{const l=el('li'),b=btn(dir,i);b.textContent=ref(dir,i)+'  '+txt(dir,i);l.append(b);return l}):[el('p','','No verse contains all of those words.')]))}
+const EX={n:['2 Corinthians 9:7','1 Corinthians 3:7','Galatians 6:9','1 Peter 5:7','Philippians 4:13'],q:['Quran 94:5','Quran 31:18','Quran 24:35','Quran 2:153','Quran 99:7','Quran 13:28']};let ex=0;
+const rnd=()=>{if(!V)return;const r=EX[dir][ex++%EX[dir].length],i=(dir==='n'?V.n:V.q).findIndex((_,k)=>ref(dir,k)===r);show(dir,i)};
+$('vq').oninput=find;$('vr').onclick=rnd;
+$('vd').onclick=e=>{const d=e.target.dataset.d;if(!V||!d||d===dir)return;const j=(dir==='n'?V.nq:V.qn)[cur*5];show(d,j)};
+const load=()=>fetch('verses.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{V=d;show('n',V.n.findIndex(x=>V.books[x[0]]==='Philippians'&&x[1]===4&&x[2]===13))}).catch(()=>{const p=el('p','note','The verses did not load. '),b=el('button','','Try again');b.type='button';b.onclick=load;p.append(b);$('vo').replaceChildren(p)});
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();load()}},{rootMargin:'900px'});io.observe($('verse-search'))}
 
 for(const [ids,f,el] of [[['lo'],sc,'sc'],[[],plc,'pl'],[[],its,'its'],[['sn','cs'],fc,'fc'],[['wk'],geo,'geo'],[[],bh,'bh']]){
   ids.forEach(i=>$(i).addEventListener('input',f));f();
