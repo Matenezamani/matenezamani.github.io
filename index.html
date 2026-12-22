@@ -31,7 +31,7 @@ svg{display:block;width:100%;overflow:visible}svg text{font:500 13px Inter,syste
 <style>
 .hero{background:var(--field);color:#fff;padding-top:14px}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-weight:500}nav>a{font:600 18px var(--h)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}nav div{display:flex;gap:22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}nav div{display:flex;flex-wrap:wrap;gap:0 22px}
 .top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin:clamp(24px,4vw,52px) 0 clamp(24px,3vw,40px)}
 .top p{font-size:17px}
 .con{background:var(--bg);color:var(--ink);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) minmax(0,1fr)}
@@ -47,7 +47,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 .st{transition:opacity .25s}.st.w{opacity:0}
 .hero>.in>.note{color:#d5dfff;margin-top:14px}
 @media(max-width:960px){.con{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.con>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
-@media(max-width:680px){.top,.con{grid-template-columns:minmax(0,1fr)}.con>div+div{border-left:0;border-top:1px solid var(--rule)}nav div{gap:18px}}
+@media(max-width:680px){.top,.con{grid-template-columns:minmax(0,1fr)}.con>div+div{border-left:0;border-top:1px solid var(--rule)}nav div{gap:0 16px}}
 </style>
 <style>
 .ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);margin-top:28px}
@@ -73,7 +73,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 .dh{margin-top:clamp(24px,3vw,40px)}.con+.ps{margin-top:20px}
 </style>
 <header class="hero band"><div class="in">
-<nav aria-label="Main"><a href="#top">Matene Zamaninia</a><div><a href="#work">Work</a><a href="#ai">AI</a><a href="#background">Background</a><a href="#graduate">Graduate</a></div></nav>
+<nav aria-label="Main"><a href="#top">Matene Zamaninia</a><div><a href="#work">Work</a><a href="#ai">AI</a><a href="#graduate">Graduate school projects</a><a href="#background">Background</a></div></nav>
 <div class="top" id="top">
 <h1>I help businesses make better decisions with causal inference, forecasting and AI</h1>
 <p>Senior analyst in Washington, DC. I design causal studies for pricing and media decisions, build and backtest industry forecasts, and develop the pipelines and AI agents that put analysis into production.</p>
@@ -258,34 +258,6 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 </article>
 </div></div>
 </section>
-</main>
-
-<style>
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:28px}
-.cols ol{list-style:none;margin-top:14px;padding:0}.cols li,dl div{padding:13px 0;border-top:1px solid var(--rule)}.cols li b{display:block}.cols li span,dd{color:var(--soft)}
-dl{margin:14px 0 0}dt{font-weight:700}dd{margin:0}
-@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--field);color:#fff}footer p{margin-top:12px;color:#d5dfff}
-#links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:16px;font-weight:600;font-size:19px}#links:empty{display:none}#links a{min-height:44px;overflow-wrap:anywhere}
-</style>
-<section class="band" id="background" style="background:var(--zone)"><div class="in">
-<h2>Background</h2>
-<div class="cols">
-<div><h3>Technical expertise</h3><dl>
-<div><dt>AI systems</dt><dd>Agent and skill design, semantic mapping, natural language to SQL, ChatGPT, Codex</dd></div>
-<div><dt>Causal inference</dt><dd>Synthetic control, interrupted time series, difference-in-differences, geo-experiments, A/B testing</dd></div>
-<div><dt>Forecasting and modeling</dt><dd>ARIMA, ridge regression, macro-driven forecasting, backtesting, scenario analysis, customer segmentation</dd></div>
-<div><dt>Languages</dt><dd>SQL, Python, R, PySpark</dd></div>
-<div><dt>Cloud</dt><dd>AWS (SageMaker, EMR, S3, Lambda), Google Cloud (BigQuery, Vertex AI)</dd></div>
-<div><dt>Business intelligence</dt><dd>MicroStrategy, Tableau</dd></div></dl></div>
-<div><h3>Experience and education</h3><ol>
-<li><b>Senior Enterprise Analyst</b><span>Global hotel company, August 2026 to present</span></li>
-<li><b>Senior Pricing Analyst</b><span>Global hotel company, March 2025 to August 2026</span></li>
-<li><b>Forecasting Business Analyst (contract)</b><span>Global hotel company, May 2024 to March 2025</span></li>
-<li><b>Senior Marketing Data Analyst</b><span>National retailer, September 2022 to May 2024</span></li>
-<li><b>M.S. in Data Science and Analytics</b><span>Georgetown University</span></li>
-<li><b>B.S. in Business Analytics and Information Technology</b><span>Rutgers University</span></li></ol></div>
-</div></div></section>
 <style>
 .cmp{list-style:none;padding:0;margin-top:18px}.cmp li{padding:14px 0;border-top:1px solid var(--rule)}.cmp b{display:block;font-weight:600}.cmp span{color:var(--soft);font-size:15px}.cmp q{display:block;margin:4px 0}
 .qv{margin-top:16px;padding:14px 16px;background:var(--bg);border:1px solid var(--rule);font-weight:500}
@@ -335,6 +307,34 @@ footer{background:var(--field);color:#fff}footer p{margin-top:12px;color:#d5dfff
 </article>
 </div></div>
 </section>
+</main>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:28px}
+.cols ol{list-style:none;margin-top:14px;padding:0}.cols li,dl div{padding:13px 0;border-top:1px solid var(--rule)}.cols li b{display:block}.cols li span,dd{color:var(--soft)}
+dl{margin:14px 0 0}dt{font-weight:700}dd{margin:0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--field);color:#fff}footer p{margin-top:12px;color:#d5dfff}
+#links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:16px;font-weight:600;font-size:19px}#links:empty{display:none}#links a{min-height:44px;overflow-wrap:anywhere}
+</style>
+<section class="band" id="background" style="background:var(--zone)"><div class="in">
+<h2>Background</h2>
+<div class="cols">
+<div><h3>Technical expertise</h3><dl>
+<div><dt>AI systems</dt><dd>Agent and skill design, semantic mapping, natural language to SQL, ChatGPT, Codex</dd></div>
+<div><dt>Causal inference</dt><dd>Synthetic control, interrupted time series, difference-in-differences, geo-experiments, A/B testing</dd></div>
+<div><dt>Forecasting and modeling</dt><dd>ARIMA, ridge regression, macro-driven forecasting, backtesting, scenario analysis, customer segmentation</dd></div>
+<div><dt>Languages</dt><dd>SQL, Python, R, PySpark</dd></div>
+<div><dt>Cloud</dt><dd>AWS (SageMaker, EMR, S3, Lambda), Google Cloud (BigQuery, Vertex AI)</dd></div>
+<div><dt>Business intelligence</dt><dd>MicroStrategy, Tableau</dd></div></dl></div>
+<div><h3>Experience and education</h3><ol>
+<li><b>Senior Enterprise Analyst</b><span>Global hotel company, August 2026 to present</span></li>
+<li><b>Senior Pricing Analyst</b><span>Global hotel company, March 2025 to August 2026</span></li>
+<li><b>Forecasting Business Analyst (contract)</b><span>Global hotel company, May 2024 to March 2025</span></li>
+<li><b>Senior Marketing Data Analyst</b><span>National retailer, September 2022 to May 2024</span></li>
+<li><b>M.S. in Data Science and Analytics</b><span>Georgetown University</span></li>
+<li><b>B.S. in Business Analytics and Information Technology</b><span>Rutgers University</span></li></ol></div>
+</div></div></section>
 <footer class="band"><div class="in"><h2>Discuss the work</h2><p>I welcome conversations about the design decisions, assumptions and limitations behind these projects.</p><div id="links"></div></div></footer>
 
 <script>
